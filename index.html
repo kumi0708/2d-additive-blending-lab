@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D 加算合成ラボ</title>
+<meta name="description" content="Additive blending for 2D fire, magic and glow: a playable WebGL2 pixel-art duel with normal, additive and cover blending side by side.">
+<meta property="og:title" content="2D Additive Blending Lab">
+<meta property="og:description" content="炎・魔法・グローは「足し算」で熱くなる。同じ粒子を 3 通りの重ね方で比べる WebGL2 デモ">
+<meta property="og:image" content="https://kumi0708.github.io/2d-additive-blending-lab/docs/images/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23120d1c'/><path d='M8 1l2 4 3 2-1 6-4 2-4-2-1-5 3-2z' fill='%23ff6612'/><path d='M8 6l2 3-1 4H7l-1-3z' fill='%23fff0a0'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1 data-t="title">2D 加算合成ラボ</h1><p data-t="sub"></p></div>
+  <nav><a href="https://github.com/kumi0708/2d-additive-blending-lab#readme" target="_blank" rel="noopener" id="readme" data-t="readme"></a><button id="lang" class="chip" data-t="langBtn"></button></nav>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <canvas id="view" width="1280" height="720"></canvas>
+    <div id="labels" hidden><span data-t="normal"></span><span data-t="add"></span><span id="lblCover"></span></div>
+    <div id="loading" data-t="loading">舞台を描いています…</div>
+  </div>
+  <p id="hint" aria-live="polite"></p>
+
+  <section class="panel">
+    <div class="group g-spells"><h2><span data-t="spells"></span><small data-t="spellsHint"></small></h2><div id="spells" class="spells"></div><div id="brushRow" class="chips" hidden></div></div>
+    <div class="cols">
+      <div class="group"><h2 data-t="stage"></h2><div id="stages" class="stages"></div></div>
+      <div class="group"><h2 data-t="blend"></h2>
+        <div id="modes" class="seg"></div>
+        <label class="slider"><span data-t="cover"></span><output id="coverOut"></output><input id="cover" type="range" min="0" max="1" step="0.05"></label>
+        <label class="slider"><span data-t="opacity"></span><output id="opOut"></output><input id="opacity" type="range" min="0.2" max="2" step="0.1" value="1"></label>
+        <button id="rec" class="chip" data-t="rec"></button>
+        <pre id="formula"></pre>
+      </div>
+      <div class="group"><h2 data-t="view"></h2><div id="toggles" class="chips"></div><h2 data-t="buffer"></h2><div id="buffers" class="chips"></div></div>
+    </div>
+    <p class="keys" data-t="keys"></p>
+  </section>
+
+  <section class="lab">
+    <h2 class="big" data-t="labTitle"></h2><p class="lead" data-t="labSub"></p>
+    <div class="cards">
+      <article class="card wide" id="card1"><h3 data-t="c1"></h3><p data-t="c1p"></p>
+        <div class="ctl"><div id="stackColors" class="chips"></div><label class="slider"><span data-t="layers"></span><output></output><input id="sLayers" type="range" min="1" max="12" value="6"></label><label class="slider"><span data-t="alpha"></span><output></output><input id="sAlpha" type="range" min="0.1" max="1" step="0.05" value="0.5"></label></div>
+        <canvas id="stack" width="640" height="236"></canvas><canvas id="graph" width="640" height="236"></canvas></article>
+      <article class="card wide" id="card2"><h3 data-t="c2"></h3><p data-t="c2p"></p><canvas id="matrix" width="1280" height="736"></canvas></article>
+      <article class="card" id="card3"><h3 data-t="c3"></h3><p data-t="c3p"></p><canvas id="wrong" width="420" height="266"></canvas></article>
+      <article class="card" id="card4"><h3 data-t="c4"></h3><p data-t="c4p"></p><canvas id="order" width="420" height="210"></canvas><div class="row"><button id="shuffle" class="chip" data-t="shuffle"></button><span id="orderOut"></span></div></article>
+      <article class="card wide" id="card5"><h3 data-t="c5"></h3><p data-t="c5p"></p><ul id="tests"></ul><button id="runTests" class="chip" data-t="run"></button></article>
+    </div>
+  </section>
+</main>
+<footer><p><span data-t="foot"></span>: <a href="https://www.spritecook.ai/blog/additive-blending-2d-fire-magic-glow" target="_blank" rel="noopener">Additive blending for 2D fire, magic &amp; glow (SpriteCook)</a></p><p data-t="footNote"></p></footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
